@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f7f8ff"><title>A Whimsical Journey</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&family=Pacifico&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"><link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar"><a class="brand" href="#" aria-label="A Whimsical Journey home"><span class="brand-mark">✦</span> little travel tales</a><div class="topbar-note">A story that moves with you <span>✧</span></div><button class="soundless-pill" id="journeyStatus" type="button">● JOURNEY IN PROGRESS</button></header>
+<main>
+<section class="hero" id="welcome"><div class="hero-copy"><p class="eyebrow"><span class="eyebrow-line"></span> AN INTERACTIVE STORY</p><h1>A Whimsical<br><em>Journey</em><span class="title-sparkle">✧</span></h1><p class="hero-intro">Some journeys begin with a familiar city, a little curiosity, and a dream that refuses to stay asleep.</p><form id="nameForm" class="name-form"><label for="travellerName">What name should the traveller have?</label><div class="name-input-row"><input id="travellerName" name="travellerName" maxlength="22" placeholder="Enter a name..." autocomplete="off" required><button class="primary-btn" type="submit">Begin the story <span>↗</span></button></div><small>You're not just reading this story. You're helping it unfold.</small></form></div>
+<div class="hero-art" aria-label="A travel postcard of Islamabad and the Margalla Hills"><div class="sun-orbit"></div><div class="hero-sticker sticker-one">✈ little detours</div><div class="hero-sticker sticker-two">پاکستان سے محبت ♡</div><div class="hero-image-frame"><img src="assets/islamabad-travel-postcard.png" alt="A dreamy illustrated view of Islamabad, the Margalla Hills and a travel suitcase" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1591025207163-942350e47db2?auto=format&fit=crop&w=1100&q=85';"><span class="hero-image-caption">A little journey through Pakistan ✦</span></div><div class="floating-star star-a">✦</div><div class="floating-star star-b">✧</div></div></section>
+<section class="story-shell hidden" id="story"><div class="story-heading"><div><p class="eyebrow"><span class="eyebrow-line"></span> AN OPEN-ENDED STORY</p><h2 id="chapterTitle">A familiar place, <em>a restless heart.</em></h2></div><div class="chapter-count">01 <span>/</span> ∞</div></div>
+<div class="story-grid"><section class="map-card"><div class="map-topline"><div><span class="live-dot"></span> THE MAP OF PAKISTAN</div><span class="map-hint">Pins open stories · trails stay on the map</span></div><div id="map" role="application" aria-label="Interactive map of Pakistan"></div><div class="map-legend"><span><i class="legend-dot home-dot"></i> Home</span><span><i class="legend-dot visited-dot"></i> Visited</span><span><i class="legend-line"></i> Travel web</span></div></section>
+<aside class="story-panel"><div class="chapter-tag" id="chapterTag">✦ THE JOURNEY BEGINS</div><div class="avatar-row"><div class="avatar-bubble" id="avatarBubble"><span id="avatarFace">🧭</span><i class="avatar-spark">✦</i></div><div><strong id="characterLabel">Your traveller</strong><small id="locationLabel">Islamabad, Pakistan</small></div></div><div class="narrative" id="narrative" aria-live="polite"><p>In a city framed by green hills, a young traveller dreamed of distant roads.</p></div>
+<div class="story-actions" id="storyActions"><button class="primary-btn" id="startJourney" type="button">Let's visit Lahore <span>→</span></button></div>
+<div class="route-nav"><div class="route-nav-title">THE JOURNEY, YOUR ROUTE</div><button class="home-link" id="returnHome" type="button">⌂ Return to Islamabad</button><div class="city-links" id="cityLinks"></div></div><div class="panel-footer"><span>✧</span> Choose a place on the map or in the story.</div></aside></div>
+<section class="explore-section hidden" id="exploreSection"><div class="explore-heading"><div><p class="eyebrow">A CITY FULL OF STORIES</p><h2 id="exploreTitle">Hello, Lahore <span>♡</span></h2></div><p class="explore-subtitle">Tap a landmark name to open its picture on the map.</p></div><div class="place-grid" id="placeGrid"></div></section>
+
+<section class="ending-note hidden" id="endingNote"><span>✦</span><p>Every road stays on the map. The traveller can return home, revisit a memory, or follow another little detour.</p><button id="backToMap" class="text-btn" type="button">See the whole travel web ↗</button></section></section></main>
+
+<div class="modal hidden" id="fairyModal" role="dialog" aria-modal="true" aria-labelledby="fairyTitle">
+  <div class="modal-backdrop" aria-hidden="true"></div>
+  <section class="modal-card fairy-modal-card">
+    <div class="fairy-modal-art"><span class="fairy-modal-glow"></span><span class="fairy-modal-emoji">🧚</span><i>✦</i><b>✧</b></div>
+    <div class="modal-content fairy-modal-content">
+      <p class="eyebrow">A VISITOR FROM A DREAM</p>
+      <h2 id="fairyTitle">And then, <em>the fairy appeared.</em></h2>
+      <p id="fairyDialogue">“You have seen Lahore. The map has more secrets. Choose one, and I shall open the way,” the fairy whispered.</p>
+      <p class="fairy-required-note">The fairy's visit is part of the story. Choose a destination to continue.</p>
+      <label for="destinationInput">Choose a destination</label>
+      <div class="destination-row"><input id="destinationInput" list="destinationOptions" placeholder="Gujranwala, Murree, Abbottabad or Peshawar" autocomplete="off"><datalist id="destinationOptions"><option value="Gujranwala"><option value="Murree"><option value="Abbottabad"><option value="Peshawar"></datalist><button class="primary-btn" id="chooseDestination" type="button">Take me there <span>✧</span></button></div>
+      <small class="choice-error" id="choiceError" aria-live="polite"></small>
+    </div>
+  </section>
+</div>
+<footer><span>✦</span> A Whimsical Journey <span class="footer-divider">·</span> An open-ended digital story set in Pakistan</footer>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script><script src="script.js"></script>
+</body></html>
